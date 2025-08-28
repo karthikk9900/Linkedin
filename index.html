@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>LinkedIn</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+            "Helvetica Neue", Helvetica, Arial, sans-serif;
+        background-color: #F3F2EF;
+    }
+
+    .top {
+        position: fixed;
+        height: 8vh;
+        width: 100%;
+        background-color: #FFFFFF;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        z-index: 1000;
+        border: 1px solid;
+        border-color: #d6d6d6;
+
+    }
+
+    .left-top {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: 8vh;
+        width: 80%;
+        border: 1px solid;
+        border-color: #d6d6d6;
+    }
+
+    .linkedin-logo {
+        font-size: 39px;
+        margin-left: 5.7vw;
+        color: #0A66C2;
+        cursor: pointer;
+    }
+
+    .search {
+        height: 70%;
+        width: 25%;
+        font-size: 14px;
+        margin-left: 0.8vw;
+        box-sizing: border-box;
+        padding: 10px;
+        border-radius: 25px;
+        border: 1px solid;
+        border-color: #666666;
+    }
+
+    .search:hover {
+        background-color: #F0F2F5;
+    }
+
+    .top-all-logos {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        margin-left: 10.2vw;
+        gap: 3vw;
+    }
+
+
+    .top-logo a {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2px;
+        font-size: 12px;
+        color: #666666;
+    }
+
+    .top-logo i {
+        font-size: 22px;
+    }
+
+    .top hr {
+        /* pending */
+    }
+
+    .right-top {
+        display: flex;
+        flex-direction: row;
+        margin-left: 1.2vw;
+        gap: 3px;
+    }
+
+    .container {
+        height: 92vh;
+        width: 100%;
+        position: relative;
+        top: 8vh;
+        background-color: #F3F2EF(131, 230, 230);
+        overflow: auto;
+        /* scrollbar-width: none; */
+        display: flex;
+        flex-direction: row;
+        gap: 5px;
+    }
+
+    .left {
+        height: auto;
+        width: 24%;
+        box-sizing: border-box;
+        position: sticky;
+        /* top: 0vh; */
+        left: 0px;
+        /* background-color: #F3F2EF(151, 199, 226); */
+        display: flex;
+        flex-direction: column;
+        padding-top: 3.8vh;
+        padding-left: 5vw;
+        gap: 10px;
+    }
+
+    .profile {
+        height: 32vh;
+        width: 16.5vw;
+        background-color: #FFFFFF;
+        border-radius: 10px;
+        box-sizing: border-box;
+        border: 1px solid;
+        border-color: #E0E0E0;
+    }
+
+    .profile-pic {
+        height: 60%;
+        width: 100%;
+        /* border: 2px solid; */
+        /* border-color: red; */
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+    }
+
+    .background-img {
+        height: 45%;
+        width: 100%;
+        /* background-color: #FFFFFF; */
+        margin-bottom: -20px;
+        z-index: 1;
+        /* border-radius: 10%; */
+    }
+
+    .background-img img {
+        border-radius: 10px 10px 0px 0px;
+    }
+
+    .original-pic {
+        height: 80px;
+        width: 80px;
+        background-color: rgb(81, 79, 79);
+        z-index: 2;
+        margin-left: 15px;
+        border-radius: 50%;
+        border: 2px solid white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+        color: white;
+    }
+
+    .profile-details {
+        margin-left: 15px;
+        /* background-color: #ffbf00; */
+    }
+
+    .profile-name {
+        font-size: 17px;
+        font-weight: 550;
+        cursor: pointer;
+    }
+
+    .address {
+        font-size: 12px;
+        color: #666666;
+        line-height: 19px;
+    }
+
+    .connections {
+        height: 9vh;
+        width: 16.5vw;
+        background-color: #FFFFFF;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        padding-left: 15px;
+        color: #191919;
+        border: 1px solid;
+        border-color: #E0E0E0;
+    }
+
+    .connections p {
+        cursor: pointer;
+    }
+
+    .counts {
+        font-size: 14px;
+        padding-left: 5.5vw;
+        cursor: pointer;
+    }
+
+    .premium-logo {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        color: #191919;
+    }
+
+    .l-font-size {
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .premium {
+        height: 10vh;
+        width: 16.5vw;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background-color: #FFFFFF;
+        border-radius: 10px;
+        padding: 10px 0px 10px 15px;
+        box-sizing: border-box;
+        border: 1px solid;
+        border-color: #E0E0E0;
+    }
+
+    .left-groups {
+        height: 22vh;
+        width: 16.5vw;
+        background-color: #FFFFFF;
+        border-radius: 10px;
+        box-sizing: border-box;
+        color: #555454;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        border: 1px solid;
+        border-color: #E0E0E0;
+    }
+
+    .groups-icons {
+        display: flex;
+        flex-direction: column;
+        margin: 14px -3px 14px 15px;
+        gap: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .icon-names {
+        display: flex;
+        flex-direction: column;
+        margin: 14px;
+        gap: 12px;
+    }
+
+
+    .right {
+        height: 500vh;
+        width: 25.2%;
+        /* background-color: #FFFFFF; */
+        position: sticky;
+        top: 0px;
+        margin-left: 12px;
+        box-sizing: border-box;
+        padding-top: 3.8vh;
+        /* border-radius: 10px; */
+    }
+
+    .right-first {
+        background-color: #FFFFFF;
+        border-radius: 10px;
+        border: 1px solid;
+        border-color: #E0E0E0;
+    }
+
+    .linkedin-news {
+        height: auto;
+        width: 100%;
+        background-color: #FFFFFF;
+        border-radius: 10px;
+    }
+
+    .linkedin-news i {
+        color: #494949;
+        cursor: pointer;
+    }
+
+    .news-head {
+        height: 8vh;
+        width: 100%;
+        /* background-color: rgb(132, 235, 163); */
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        box-sizing: border-box;
+        padding-left: 15px;
+        margin: 1px;
+    }
+
+    .news {
+        height: 8vh;
+        width: 100%;
+        /* background-color: rgb(255, 255, 255); */
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        box-sizing: border-box;
+        padding-left: 15px;
+        margin: 1px;
+    }
+
+    .news:hover {
+        background-color: #F0F2F5;
+    }
+
+    .news-i {
+        font-size: 15px;
+        padding-left: 9vw;
+    }
+
+    .news-time {
+        color: #666666;
+    }
+
+    .show-more {
+        height: 5vh;
+        width: 37%;
+        /* background-color: #33bf58; */
+        margin: 4px 0px 0px 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .show-more:hover {
+        background-color: #F0F2F5;
+        border-radius: 5px;
+    }
+
+    .todays {
+        height: 8vh;
+        width: 100%;
+        font-size: 14px;
+        font-weight: 500;
+        color: #666666;
+        background-color: #FFFFFF;
+        box-sizing: border-box;
+        padding-left: 15px;
+        margin: 1px;
+        display: flex;
+        align-items: center;
+    }
+
+    .puzzlename {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        font-size: 14px;
+        font-weight: 500;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    .hash {
+        font-weight: normal;
+    }
+
+    .puzzles {
+        height: 7.5vh;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 5px;
+        box-sizing: border-box;
+        /* margin: 5px; */
+        padding-left: 15px;
+        /* background-color:#a23939; */
+    }
+
+    .puzzles:hover {
+        background-color: #F0F2F5;
+
+    }
+
+    .puzzles img {
+        height: 34px;
+        width: 34px;
+        border-radius: 5px;
+        border: 1.5px solid black;
+    }
+
+    .puzzles i {
+        /* padding-left: 45%; */
+    }
+
+    .puzzle-name {
+        width: 77%;
+    }
+
+    .about-sticky {
+        position: sticky;
+        top: 3.8vh;
+        background-color: #FFFFFF;
+        height: auto;
+        margin-top: 15px;
+        border-radius: 10px;
+        padding: 10px 0px;
+        box-sizing: border-box;
+        border: 1px solid;
+        border-color: #E0E0E0;
+    }
+
+    .about {
+        /* position: sticky;
+        top: 20vh; */
+        /* height: 15vh; */
+        width: 95%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+        font-size: 12px;
+        word-spacing: 10px;
+        /* padding-top: 15px; */
+
+    }
+
+    .about p {
+        cursor: pointer;
+        line-height: 25px;
+
+    }
+
+    .linkedin-logoo {
+        /* height: 14px; */
+        width: 100%;
+        font-size: 12px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding-top: 15px;
+        gap: 10px;
+    }
+
+    .linkedin-logoo img {
+        height: 14px;
+    }
+
+    .middle {
+        height: 150vh;
+        width: 45%;
+        /* background-color: rgb(223, 209, 80); */
+        position: static;
+        top: 0px;
+        padding-top: 3.8vh;
+        box-sizing: border-box;
+        gap: 10px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .startapost {
+        height: 19vh;
+        width: 100%;
+        background-color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: flex-start;
+        box-sizing: border-box;
+        margin-bottom: 1vh;
+        border-radius: 10px;
+        border: 1px solid;
+        border-color: #E0E0E0;
+    }
+
+    .middle-profile-search {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: 11vh;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .middle-profile-search input:hover {
+        background-color: #F0F2F5;
+    }
+
+    .middle-profile {
+        height: 50px;
+        width: 50px;
+        background-color: rgb(81, 79, 79);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .middle-profile-search input {
+        font-size: 14px;
+        margin-left: 0.8vw;
+        box-sizing: border-box;
+        padding: 8px 7.3vw 8px 7px;
+        border-radius: 25px;
+        border: 1px solid;
+        border-color: #666666;
+        padding: 2.2% 40% 2.2% 3%;
+        box-sizing: border-box;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .video-photo {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        font-size: 18px;
+        height: 7vh;
+        width: 100%;
+    }
+
+    .middle-icons {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        /* background-color: coral; */
+        height: 6vh;
+        padding: 15px;
+    }
+    .middle-icons:hover{
+        background-color: #F0F2F5;
+        border-radius: 5px;
+    }
+
+    .feed-post {
+        /* max-height: 125vh; */
+        height: auto;
+        width: 100%;
+        background-color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        box-sizing: border-box;
+        border-radius: 10px;
+        border: 1px solid;
+        border-color: #E0E0E0;
+        /* margin: 10px; */
+    }
+
+    .feed-post hr {
+        border: 1px solid;
+        color: #D0D3D6;
+        width: 95%;
+        display: flex;
+    }
+
+    .post-suggested {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        height: 5vh;
+        gap: 10px;
+        width: 100%;
+        /* background-color: #ff8605; */
+    }
+
+    .post-suggested p {
+        margin-right: 67%;
+        /* background-color: #33bf58; */
+        padding-left: 10px;
+        cursor: pointer;
+    }
+    .post-suggested i{
+        height: 30px;
+        width: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+
+    }
+    .post-suggested i:hover{
+        background-color: #F0F2F5;
+        border-radius: 50%;
+        cursor: pointer;
+    } 
+
+    .post-pic-username {
+        height: 10vh;
+        width: 100%;
+        /* background-color: darkkhaki; */
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        box-sizing: border-box;
+        margin: 5px;
+        cursor: pointer;
+    }
+
+    .post-pic-username img {
+        height: 60px;
+        width: 60px;
+        border-radius: 10px;
+        padding: 1px;
+        margin: 10px;
+    }
+
+    .post-username {
+        width: 70%;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .post-follow {
+        /* background-color: #ff8605; */
+        padding: 5px;
+        border-radius: 5px;
+        color: #0A66C2;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 10px;
+
+    }
+    .post-follow:hover{
+        background-color: #e9f0f8;
+        transition: 0.3s;
+    }
+
+    .post-caption {
+        font-size: 14px;
+        height: auto;
+        width: 100%;
+        /* background-color: cyan; */
+        padding: 10px;
+    }
+
+    .post-img {
+        height: auto;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 5px 0px;
+    }
+
+    .post-img img {
+        width: 100%;
+    }
+
+    .likes-comments {
+        height: 5vh;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        font-size: 14px;
+        /* margin: 5px; */
+        /* background-color: rgb(112, 166, 214); */
+        box-sizing: border-box;
+        color: #666666;
+    }
+
+    .reaction-icons {
+        height: 20px;
+        width: 60px;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        margin-right: 50%;
+        font-size: 14px;
+        color: #666666;
+        cursor: pointer;
+
+    }
+
+    .reaction-icons img {
+        width: 25%;
+        border-radius: 100%;
+        cursor: pointer;
+    }
+
+    .like_icon {
+        width: 10px;
+        margin-right: -5px;
+    }
+
+    .celebrate_icon {
+        border: 1px solid rgba(255, 255, 255, 0);
+    }
+
+    .profile-circle img {
+        border-radius: 50%;
+    }
+
+    .post-actions {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        margin: 5px;
+        /* background-color: chartreuse; */
+    }
+
+    .reaction-numbers {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .action-align {
+        height: 100%;
+        width: 22%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .action-align:hover{
+        background-color: #F0F2F5;
+        border-radius: 3px;
+    }
+
+    .messaging-fix {
+        position: fixed;
+        bottom: 0px;
+        right: 2vw;
+        height: 8vh;
+        width: 21.5vw;
+        background-color: #FFFFFF;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        box-sizing: border-box;
+        border-radius: 10px 10px 0px 0px;
+        border: 1px solid;
+        border-color: #E0E0E0;
+        color: #191919;
+    }
+
+    .messaging-profile {
+        height: 6vh;
+        width: 3vw;
+        background-color: #191919;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        border-radius: 50%;
+        font-weight: normal;
+        margin-bottom: -10px;
+        cursor: pointer;
+    }
+
+    .messaging-profile-name {
+        height: 100%;
+        width: 60%;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        /* gap: 10px; */
+        box-sizing: border-box;
+        padding: 10px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+    
+
+    .profile-green-dot {
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        /* background-color:darkred; */
+        padding-left: 10px;
+    }
+
+    .green-dot {
+        height: 11px;
+        width: 11px;
+        border-radius: 50%;
+        background-color: #60AA14;
+        border: 1.5px solid #FFFFFF;
+        margin-left: 2vw;
+    }
+
+    .messaging-icons {
+        display: flex;
+        gap: 10px;
+        margin: 10px;
+        cursor: pointer;
+    }
+    .messaging-icons i{
+        padding: 1vh;
+        border-radius: 50%;
+    }
+    .messaging-icons i:hover{
+        background-color: #F0F2F5;
+    }
+</style>
+
+<body>
+    <div class="top">
+        <div class="left-top">
+            <div class="linkedin-logo">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+            <input type="text" class="search" placeholder="Search">
+            <div class="top-all-logos">
+                <div class="top-logo"><a href="#" style="color: black;"><i class="fa-solid fa-house"
+                            style="color: black;"></i> Home</a></div>
+                <div class="top-logo"><a href="#"><i class="fa-solid fa-user-group"></i> My Network</a></div>
+                <div class="top-logo"><a href="#"><i class="fa-solid fa-briefcase"></i> Jobs</a></div>
+                <div class="top-logo"><a href="#"><i class="fa-solid fa-message"></i> Messaging</a></div>
+                <div class="top-logo"><a href="#"><i class="fa-solid fa-bell"></i> Notifications</a></div>
+                <div class="top-logo"><a href="#"><i class="fa-solid fa-user"></i> Me</a></div>
+            </div>
+        </div>
+        <div class="right-top">
+            <div class="top-logo"><a href="#"><i class="fa-sharp fa-solid fa-grip"></i>For Business</a></div>
+            <div class="top-logo"><a href="#"><i class="fa-sharp fa-solid fa-square" style="color: #ff8605;"></i>Try
+                    Premium for 0₹</a></div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="left">
+            <div class="profile">
+                <div class="profile-pic">
+                    <div class="background-img">
+                        <img src="banner.jpg" alt="banner" width="100%">
+                    </div>
+                    <div class="original-pic">
+                        <p>K</p>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <p class="profile-name">Karthikeya Goud ...</p>
+                    <p class="address">-- <br>Hyderabad Telangana</p>
+                </div>
+            </div>
+            <div class="connections">
+                <div class="growth">
+                    <p class="l-font-size">Connections</p>
+                    <p class="address">Grow your network</p>
+                </div>
+                <div class="counts">
+                    <p>0</p>
+                </div>
+            </div>
+            <div class="premium">
+                <div class="grow-premium address">Grow your career with Premium</div>
+                <div class="premium-logo l-font-size"><i class="fa-sharp fa-solid fa-square"
+                        style="color: #ff8605;"></i>
+                    <p>Try 1 month for ₹0</p>
+                </div>
+            </div>
+            <div class="left-groups l-font-size">
+                <div class="groups-icons">
+                    <p><i class="fa-solid fa-bookmark"></i></p>
+                    <p><i class="fa-sharp fa-solid fa-people-group"></i></p>
+                    <p><i class="fa-sharp fa-solid fa-newspaper"></i></p>
+                    <p><i class="fa-sharp fa-solid fa-calendar-day"></i></p>
+                </div>
+                <div class="icon-names">
+                    <p>Saved items</p>
+                    <p>Groups</p>
+                    <p>Newsletters</p>
+                    <p>Events</p>
+                </div>
+            </div>
+        </div>
+        <div class="middle">
+            <div class="startapost">
+                <div class="middle-profile-search">
+                    <p class="middle-profile">K</p>
+                    <input type="text" placeholder="Start a post">
+                </div>
+                <div class="video-photo">
+                    <div class="middle-icons"><i class="fa-brands fa-youtube" style="color: green;"></i>
+                        <p>Video</p>
+                    </div>
+                    <div class="middle-icons"><i class="fa-solid fa-image" style="color: rgb(32, 103, 209);"></i>
+                        <p>Photo</p>
+                    </div>
+                    <div class="middle-icons"><i class="fa-solid fa-newspaper" style="color: rgb(198, 74, 29);"></i>
+                        <p>Write article</p>
+                    </div>
+                </div>
+            </div>
+            <div class="feed-post">
+                <div class="post-suggested">
+                    <p>Suggested</p><i class="fa-solid fa-ellipsis"></i><i class="fa-solid fa-xmark"></i>
+                </div>
+                <hr>
+                <div class="post-pic-username">
+                    <img src="post1_profile.jpeg" alt="post1_profile">
+                    <div class="post-username">
+                        <p class="username">NGO Jobs and Internships</p>
+                        <p class="address">68,864 followers <br>13h • <i class="fa-solid fa-earth-americas"></i></p>
+                    </div>
+                    <div class="post-follow"><i class="fa-solid fa-plus"></i> Follow</div>
+                </div>
+                <div class="post-caption">
+                    <p>Remote Assistant at ClimateWorks Foundation | $165K – $175K Annual Salary <a
+                            href="#">https://lnkd.in/dumbuXWv</a>...more</p>
+                </div>
+                <div class="post-img"><img src="carrers_post1.jpeg" alt="post1"></div>
+                <div class="likes-comments">
+                    <div class="reaction-icons">
+                        <img src="likes_icon.png" alt="like_icon" class="like_icon">
+                        <img src="celebrate.png" alt="idea_logo" class="celebrate_icon">
+                        <p>&nbsp;6</p>
+                    </div>
+                    <div class="reaction-numbers">
+                        <p>15 Comments • 1 repost</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="post-actions">
+                    <div class="action-align">
+                        <i class="fa-regular fa-thumbs-up"></i>
+                        <p>Like</p>
+                    </div>
+                    <div class="action-align">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <p>Comment</p>
+                    </div>
+                    <div class="action-align">
+                        <i class="fa-solid fa-retweet"></i>
+                        <p>Repost</p>
+                    </div>
+                    <div class="action-align">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <p>Send</p>
+                    </div>
+                </div>
+            </div>
+            <div class="feed-post">
+                <div class="post-suggested">
+                    <p>Suggested</p><i class="fa-solid fa-ellipsis"></i><i class="fa-solid fa-xmark"></i>
+                </div>
+                <hr>
+                <div class="post-pic-username profile-circle">
+                    <img src="post_profile2.jpeg" alt="post1_profile" class="profile-circle">
+                    <div class="post-username">
+                        <p class="username">Agnes Ma</p>
+                        <p class="address">Writer | Content Creator</p>
+                        <p class="address">3d • <i class="fa-solid fa-earth-americas"></i></p>
+                    </div>
+                    <div class="post-follow"><i class="fa-solid fa-plus"></i> Follow</div>
+                </div>
+                <div class="post-caption">
+                    <p>Resilience is your greatest strength <br>....more</p>
+                </div>
+                <div class="post-img"><img src="post2.jpeg" alt="post2"></div>
+                <div class="likes-comments">
+                    <div class="reaction-icons">
+                        <img src="likes_icon.png" alt="like_icon" class="like_icon">
+                        <img src="celebrate.png" alt="idea_logo" class="celebrate_icon">
+                        <p>&nbsp;6</p>
+                    </div>
+                    <div class="reaction-numbers">
+                        <p>6 Comments • 2 repost</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="post-actions">
+                    <div class="action-align">
+                        <i class="fa-regular fa-thumbs-up"></i>
+                        <p>Like</p>
+                    </div>
+                    <div class="action-align">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <p>Comment</p>
+                    </div>
+                    <div class="action-align">
+                        <i class="fa-solid fa-retweet"></i>
+                        <p>Repost</p>
+                    </div>
+                    <div class="action-align">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <p>Send</p>
+                    </div>
+                </div>
+            </div>
+            <div class="feed-post">
+                <div class="post-suggested">
+                    <p>Suggested</p><i class="fa-solid fa-ellipsis"></i><i class="fa-solid fa-xmark"></i>
+                </div>
+                <hr>
+                <div class="post-pic-username">
+                    <img src="post3_profile.jpeg" alt="post3_profile">
+                    <div class="post-username">
+                        <p class="username">Leadership First</p>
+                        <p class="address">6,212,475 followers <br>10h • <i class="fa-solid fa-earth-americas"></i></p>
+                    </div>
+                    <div class="post-follow"><i class="fa-solid fa-plus"></i> Follow</div>
+                </div>
+                <div class="post-caption">
+                    <p>Instead of regularly wondering why good people choose to leave, it might be more insightful to
+                        reflect on why ineffective managers are allowed to remain in their...more</p>
+                </div>
+                <div class="post-img"><img src="POST3.jpeg" alt="post3"></div>
+                <div class="likes-comments">
+                    <div class="reaction-icons">
+                        <img src="likes_icon.png" alt="like_icon" class="like_icon">
+                        <img src="celebrate.png" alt="idea_logo" class="celebrate_icon">
+                        <p>&nbsp;6</p>
+                    </div>
+                    <div class="reaction-numbers">
+                        <p>105 Comments • 117 repost</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="post-actions">
+                    <div class="action-align">
+                        <i class="fa-regular fa-thumbs-up"></i>
+                        <p>Like</p>
+                    </div>
+                    <div class="action-align">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <p>Comment</p>
+                    </div>
+                    <div class="action-align">
+                        <i class="fa-solid fa-retweet"></i>
+                        <p>Repost</p>
+                    </div>
+                    <div class="action-align">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <p>Send</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="right">
+            <div class="right-first">
+                <div class="linkedin-news">
+                    <div class="news-head">
+                        <p style="font-size: 22px; font-weight: 550;">LinkedIn News</p>
+                        <div class="news-i"><i class="fa-solid fa-circle-info"></i></div>
+                    </div>
+                    <div class="news l-font-size">
+                        <p>Medical tourism is on the rise</p>
+                        <p class="news-time">5h ago • 531 readers </p>
+                    </div>
+                    <div class="news l-font-size">
+                        <p>Jewellery brands rethink ad spends</p>
+                        <p class="news-time">2h ago • 310 readers </p>
+                    </div>
+                    <div class="news l-font-size">
+                        <p>Airfare surge hits festive flyers</p>
+                        <p class="news-time">3h ago • 270 readers</p>
+                    </div>
+                    <div class="news l-font-size">
+                        <p>FMCD needs to bridge gender gap</p>
+                        <p class="news-time">4h ago • 150 readers</p>
+                    </div>
+                    <div class="news l-font-size">
+                        <p>OpenAI to launch first India office</p>
+                        <p class="news-time">9h ago • 76,910 readers</p>
+                    </div>
+                </div>
+                <div class="show-more l-font-size">
+                    <p align="center">Show more <i class="fa-solid fa-chevron-down"></i></p>
+                </div>
+                <div class="todays">
+                    <p>Today's puzzles</p>
+                </div>
+                <div class="puzzles"><img src="zippp.png" alt="zip_logo">
+                    <div class="puzzle-name">
+                        <div class="puzzlename">
+                            <p>Zip</p>
+                            <p class="hash">#162</p>
+                        </div>
+                        <p class="address">Complete the path</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="puzzles"><img src="Sudoku.png" alt="zip_logo">
+                    <div class="puzzle-name">
+                        <div class="puzzlename">
+                            <p>Mini Sudoku</p>
+                            <p class="hash">#15</p>
+                        </div>
+                        <p class="address">The classic game, made mini</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="puzzles"><img src="tango.png" alt="zip_logo">
+                    <div class="puzzle-name">
+                        <div class="puzzlename">
+                            <p>Tango</p>
+                            <p class="hash">#323</p>
+                        </div>
+                        <p class="address">Harmonize the grid</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="puzzles"><img src="queens.png" alt="zip_logo">
+                    <div class="puzzle-name">
+                        <div class="puzzlename">
+                            <p>Queens</p>
+                            <p class="hash">#483</p>
+                        </div>
+                        <p class="address">Crown each region</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="puzzles"><img src="cross.png" alt="zip_logo">
+                    <div class="puzzle-name">
+                        <div class="puzzlename">
+                            <p>Cross Climb</p>
+                            <p class="hash">#483</p>
+                        </div>
+                        <p class="address">Unlock a trivia ladder</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="puzzles"><img src="pinpoint.png" alt="zip_logo">
+                    <div class="puzzle-name">
+                        <div class="puzzlename">
+                            <p>Pinpoint</p>
+                            <p class="hash">#483</p>
+                        </div>
+                        <p class="address">Guess the category</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="about-sticky">
+                <div class="about">
+                    <p class="address">&nbsp;&nbsp;&nbsp;About Accessibility Help Center <br> &nbsp;Privacy & Terms Ad
+                        Choices Advertising <br> BusinessServices Get the LinkedIn app More</p>
+                </div>
+                <div class="linkedin-logoo">
+                    <img src="Linkedin-Logo.png" alt="linkedin-logo" height="100%">
+                    <p>LinkedIn Corporation © 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="messaging-fix">
+        <div class="profile-green-dot">
+            <p class="messaging-profile">K</p>
+            <div class="green-dot"></div>
+        </div>
+        <div class="messaging-profile-name">
+            <p>Messaging</p>
+        </div>
+        <div class="messaging-icons">
+            <i class="fa-solid fa-ellipsis"></i>
+            <i class="fa-solid fa-pen-to-square"></i>
+            <i class="fa-solid fa-chevron-up"></i>
+        </div>
+    </div>
+    </div>
+
+</body>
+
+</html>
